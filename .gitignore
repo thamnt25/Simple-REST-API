@@ -2,3 +2,4 @@
 #ignore firestore in formations
 
 #serviceAccountKey.json
+node_modules

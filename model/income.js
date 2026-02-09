@@ -60,9 +60,19 @@ const deleteIncome = async (id) => {
   }
 };
 
+const isExistId = async (id) => {
+  const snapshot = await dbCollection.where("id", "==", id).get();
+  if (snapshot.empty) {
+    console.log("No matching documents.");
+    return false;
+  }
+  return true;
+};
+
 module.exports = {
   getAllIncome,
   addIncome,
   updateIncome,
   deleteIncome,
+  isExistId
 };

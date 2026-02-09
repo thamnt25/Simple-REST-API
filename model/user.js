@@ -60,9 +60,35 @@ const deleteUser = async (id) => {
   }
 };
 
+//this function uses for checking exsit email for a new user
+const isExistEmail = async (email) => {
+  const snapshot = await dbCollection
+    .where("email", "==", email)
+    .limit(1)
+    .get();
+  return !snapshot.empty;
+};
+
+//This function uses for checking exist email for updating the current data
+const isExistEmailById = async (email, id) => {
+    const snapshot = await dbCollection
+    .where("email", "==", email).where('id', '!=', id)
+    .limit(1)
+    .get();
+  return !snapshot.empty;
+}
+
+const isExistId = async (id) => {
+  const snapshot = await dbCollection.where("id", "==", id).limit(1).get();
+  return !snapshot.empty;
+};
+
 module.exports = {
   getAllUser,
   addUser,
   updateUser,
   deleteUser,
+  isExistEmail,
+  isExistId,
+  isExistEmailById
 };

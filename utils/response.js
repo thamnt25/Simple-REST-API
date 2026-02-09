@@ -24,10 +24,10 @@ const created201 = (data) => {
   };
 };
 
-const badRequest = () => {
+const badRequest = (message) => {
   return {
     status: "400 Bad Request",
-    message: "The server cannot process the request because it is malformed or invalid.",
+    message: message,
     timestamp: new Date().toISOString(),
   }
 }
