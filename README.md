@@ -23,6 +23,7 @@ It supports CRUD operations for **Users**, **Expenses**, and **Income**, with co
 - Express
 - Firebase Admin SDK (Firestore)
 - nodemon (dev dependency)
+- Express Validator
 
 ---
 
