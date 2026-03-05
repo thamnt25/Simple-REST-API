@@ -28,7 +28,7 @@ const validateIncomePut = validate([
   body()
     .exists()
     .isObject()
-    .custom(({ req }) => {
+    .custom((value, { req }) => {
       if (Object.keys(req.body).length === 0) {
         throw new Error("Request body cannot be empty.");
       }
